@@ -1,0 +1,59 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+env/
+python/
+venv/
+.venv/
+
+# Local caches, downloads, logs, outputs
+cache/
+downloads/
+hf/
+logs/
+output/
+test/
+backup-before-bert11/
+.superpowers/
+*.log
+*.code-workspace
+版本清单.txt
+使用说明.txt
+启动网页工作台.cmd
+启动语音工作台.cmd
+
+# Pretrained weights, voice models, and third-party engine repos
+pretrain/
+roles/
+DDSP-SVC-6.1/
+DDSP-SVC-6.3/
+GPT-SoVITS-20240821v2/
+GPT-SoVITS-V5/
+VB-CABLE/
+BertVITS2pp/
+
+# Compiled binaries & archives
+VoiceStudio.exe
+*.zip
+*.7z
+*.rar
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.index
+*.onnx
+*.bin
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.ogg
+
+# OS / IDE junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

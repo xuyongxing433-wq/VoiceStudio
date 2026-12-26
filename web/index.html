@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("vs-color-scheme") ?? "light dark";
+    } catch {}
+  </script>
+  <title>声线工作台 · VoiceStudio</title>
+  <style>
+    :root {
+      --vs-bg-l: #f3f5fb;
+      --vs-bg-d: #0d111d;
+      --vs-surface-l: #ffffff;
+      --vs-surface-d: #151b2d;
+      --vs-surface-2-l: #f7f9fe;
+      --vs-surface-2-d: #1b2338;
+      --vs-border-l: #dfe5f2;
+      --vs-border-d: #27324c;
+      --vs-text-l: #131b33;
+      --vs-text-d: #eef2ff;
+      --vs-muted-l: #5e6b87;
+      --vs-muted-d: #94a3c4;
+      --vs-accent-l: #4355d6;
+      --vs-accent-d: #7c8dff;
+      --vs-accent-ink-l: #ffffff;
+      --vs-accent-ink-d: #0c1226;
+      --vs-accent-soft-l: #ebefff;
+      --vs-accent-soft-d: #212b4d;
+      --vs-ok-l: #15803d;
+      --vs-ok-d: #4ade80;
+      --vs-run-l: #2563eb;
+      --vs-run-d: #60a5fa;
+      --vs-err-l: #dc2626;
+      --vs-err-d: #f87171;
+
+      --vs-bg: var(--vs-bg-l);
+      --vs-surface: var(--vs-surface-l);
+      --vs-surface-2: var(--vs-surface-2-l);
+      --vs-border: var(--vs-border-l);
+      --vs-text: var(--vs-text-l);
+      --vs-muted: var(--vs-muted-l);
+      --vs-accent: var(--vs-accent-l);
+      --vs-accent-ink: var(--vs-accent-ink-l);
+      --vs-accent-soft: var(--vs-accent-soft-l);
+      --vs-ok: var(--vs-ok-l);
+      --vs-run: var(--vs-run-l);
+      --vs-err: var(--vs-err-l);
+
+      color-scheme: light dark;
+      accent-color: var(--vs-accent);
+      scrollbar-color: var(--vs-muted) var(--vs-surface-2);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --vs-bg: var(--vs-bg-d);
+        --vs-surface: var(--vs-surface-d);
+        --vs-surface-2: var(--vs-surface-2-d);
+        --vs-border: var(--vs-border-d);
+        --vs-text: var(--vs-text-d);
+        --vs-muted: var(--vs-muted-d);
+        --vs-accent: var(--vs-accent-d);
+        --vs-accent-ink: var(--vs-accent-ink-d);
+        --vs-accent-soft: var(--vs-accent-soft-d);
+        --vs-ok: var(--vs-ok-d);
+        --vs-run: var(--vs-run-d);
+        --vs-err: var(--vs-err-d);
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+      --vs-bg: var(--vs-bg-d);
+      --vs-surface: var(--vs-surface-d);
+      --vs-surface-2: var(--vs-surface-2-d);
+      --vs-border: var(--vs-border-d);
+      --vs-text: var(--vs-text-d);
+      --vs-muted: var(--vs-muted-d);
+      --vs-accent: var(--vs-accent-d);
+      --vs-accent-ink: var(--vs-accent-ink-d);
+      --vs-accent-soft: var(--vs-accent-soft-d);
+      --vs-ok: var(--vs-ok-d);
+      --vs-run: var(--vs-run-d);
+      --vs-err: var(--vs-err-d);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+      --vs-bg: var(--vs-bg-l);
+      --vs-surface: var(--vs-surface-l);
+      --vs-surface-2: var(--vs-surface-2-l);
+      --vs-border: var(--vs-border-l);
+      --vs-text: var(--vs-text-l);
+      --vs-muted: var(--vs-muted-l);
+      --vs-accent: var(--vs-accent-l);
+      --vs-accent-ink: var(--vs-accent-ink-l);
+      --vs-accent-soft: var(--vs-accent-soft-l);
+      --vs-ok: var(--vs-ok-l);
+      --vs-run: var(--vs-run-l);
+      --vs-err: var(--vs-err-l);
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --vs-bg: light-dark(var(--vs-bg-l), var(--vs-bg-d));
+        --vs-surface: light-dark(var(--vs-surface-l), var(--vs-surface-d));
+        --vs-surface-2: light-dark(var(--vs-surface-2-l), var(--vs-surface-2-d));
+        --vs-border: light-dark(var(--vs-border-l), var(--vs-border-d));
+        --vs-text: light-dark(var(--vs-text-l), var(--vs-text-d));
+        --vs-muted: light-dark(var(--vs-muted-l), var(--vs-muted-d));
+        --vs-accent: light-dark(var(--vs-accent-l), var(--vs-accent-d));
+        --vs-accent-ink: light-dark(var(--vs-accent-ink-l), var(--vs-accent-ink-d));
+        --vs-accent-soft: light-dark(var(--vs-accent-soft-l), var(--vs-accent-soft-d));
+        --vs-ok: light-dark(var(--vs-ok-l), var(--vs-ok-d));
+        --vs-run: light-dark(var(--vs-run-l), var(--vs-run-d));
+        --vs-err: light-dark(var(--vs-err-l), var(--vs-err-d));
+      }
+    }
+
+    @supports not (scrollbar-color: auto) {
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-thumb { background: var(--vs-muted); border-radius: 5px; }
+      ::-webkit-scrollbar-track { background: var(--vs-surface-2); }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--vs-bg);
+      color: var(--vs-text);
+      accent-color: var(--vs-accent);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 22px 36px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--vs-accent), #8b5cf6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 4px 14px rgba(67, 85, 214, 0.25);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: -0.01em;
+    }
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 12px;
+      color: var(--vs-muted);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gpu-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--vs-surface);
+      border: 1px solid var(--vs-border);
+      font-size: 12px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--vs-ok);
+    }
+    .status-dot[data-tone="run"] { background: var(--vs-run); }
+    .status-dot[data-tone="err"] { background: var(--vs-err); }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--vs-surface);
+      border: 1px solid var(--vs-border);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--vs-muted);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--vs-accent-soft);
+      color: var(--vs-accent);
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--vs-border);
+      background: var(--vs-surface);
+      color: var(--vs-text);
+      font-family: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--vs-surface-2);
+      border-color: var(--vs-accent);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--vs-accent);
+      color: var(--vs-accent-ink);
+      border-color: transparent;
+      font-weight: 600;
+      padding: 10px 20px;
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      background: var(--vs-accent);
+    }
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--vs-muted);
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--vs-accent-soft);
+      color: var(--vs-accent);
+      border-color: transparent;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(330px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 940px) {
+      .workspace { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .card {
+      background: var(--vs-surface);
+      border: 1px solid var(--vs-border);
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .role-section {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--vs-border);
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--vs-muted);
+      letter-spacing: 0.03em;
+    }
+    .role-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 9px;
+    }
+    .role-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--vs-border);
+      background: var(--vs-surface-2);
+      color: var(--vs-text);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .role-card[data-selected="true"] {
+      border-color: var(--vs-accent);
+      background: var(--vs-accent-soft);
+    }
+    .role-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex: none;
+      background: var(--vs-surface);
+      color: var(--vs-accent);
+      border: 1px solid var(--vs-border);
+    }
+    .role-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .role-name {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .role-tag {
+      font-size: 11px;
+      color: var(--vs-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ref-play-btn {
+      border: 1px solid var(--vs-border);
+      background: var(--vs-surface);
+      color: var(--vs-accent);
+      border-radius: 7px;
+      padding: 3px 7px;
+      font-size: 11px;
+      cursor: pointer;
+      flex: none;
+    }
+
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--vs-border);
+      gap: 6px;
+    }
+    [role="tab"] {
+      position: relative;
+      flex: none;
+      border: 0;
+      background: transparent;
+      color: var(--vs-muted);
+      font-family: inherit;
+      font-size: 14px;
+      padding: 13px 14px;
+      cursor: pointer;
+    }
+    [role="tab"]:hover { color: var(--vs-text); }
+    [role="tab"][aria-selected="true"] { color: var(--vs-accent); }
+    [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 8px 0;
+      border-block-end: 3px solid var(--vs-accent);
+    }
+
+    .panel-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .engine-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .engine-pill {
+      border: 1px solid var(--vs-border);
+      background: var(--vs-surface-2);
+      color: var(--vs-text);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .engine-pill[aria-pressed="true"] {
+      background: var(--vs-accent);
+      color: var(--vs-accent-ink);
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .pill-new {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      color: inherit;
+    }
+    .engine-pill:not([aria-pressed="true"]) .pill-new {
+      background: var(--vs-accent-soft);
+      color: var(--vs-accent);
+    }
+
+    select, input[type="text"], input[type="number"], textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--vs-text);
+      background: var(--vs-surface-2);
+      border: 1px solid var(--vs-border);
+      border-radius: 10px;
+      padding: 8px 11px;
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: 2px solid var(--vs-accent);
+      outline-offset: 1px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 128px;
+      resize: vertical;
+      font-size: 14px;
+      line-height: 1.6;
+      padding: 12px 14px;
+    }
+    .editor-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--vs-muted);
+      margin-top: -6px;
+      gap: 8px;
+    }
+
+    .param-box {
+      background: var(--vs-surface-2);
+      border: 1px solid var(--vs-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .param-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .param-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--vs-muted);
+    }
+    .param-field span {
+      display: flex;
+      justify-content: space-between;
+      color: var(--vs-text);
+      font-weight: 500;
+    }
+    .param-field input[type="range"] { width: 100%; }
+    #bExcludeWrap:not([hidden]) {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .task-banner {
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: var(--vs-surface-2);
+      border: 1px solid var(--vs-border);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .task-banner[data-tone="err"] {
+      border-color: var(--vs-err);
+      color: var(--vs-err);
+    }
+    progress {
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--vs-border);
+      border-radius: 14px;
+      padding: 24px 18px;
+      text-align: center;
+      background: var(--vs-surface-2);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--vs-accent);
+      background: var(--vs-accent-soft);
+    }
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .mode-card {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--vs-border);
+      background: var(--vs-surface-2);
+      cursor: pointer;
+    }
+
+    .route-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+    .route-node {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--vs-surface-2);
+      border: 1px solid var(--vs-border);
+      font-size: 12px;
+    }
+    .route-node strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .player-card { padding: 16px 18px; }
+    .now-title {
+      font-weight: 600;
+      font-size: 14px;
+      margin: 2px 0;
+      word-break: break-all;
+    }
+    .now-sub { font-size: 12px; color: var(--vs-muted); }
+    .waveform {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 52px;
+      margin: 14px 0 10px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--vs-surface-2);
+      border: 1px solid var(--vs-border);
+      cursor: pointer;
+    }
+    .wave-bar {
+      flex: 1;
+      min-height: 10%;
+      border-radius: 99px;
+      background: var(--vs-border);
+      transition: background 0.12s, height 0.2s;
+      pointer-events: none;
+    }
+    .wave-bar.active { background: var(--vs-accent); }
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .history-card { padding: 15px 18px; }
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      max-height: 430px;
+      overflow-y: auto;
+    }
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--vs-surface-2);
+      border: 1px solid var(--vs-border);
+      cursor: pointer;
+    }
+    .history-item[data-playing="true"] {
+      border-color: var(--vs-accent);
+      background: var(--vs-accent-soft);
+    }
+    .history-info { min-width: 0; flex: 1; }
+    .history-name {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .history-meta { font-size: 11px; color: var(--vs-muted); }
+
+    dialog {
+      border: 1px solid var(--vs-border);
+      border-radius: 16px;
+      background: var(--vs-surface);
+      color: var(--vs-text);
+      padding: 0;
+      width: min(540px, calc(100vw - 32px));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+    dialog::backdrop {
+      background: rgba(8, 12, 24, 0.55);
+      backdrop-filter: blur(3px);
+    }
+    .dlg-inner {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .dlg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dlg-head h2 { margin: 0; font-size: 16px; }
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+    }
+    .form-row label {
+      font-weight: 600;
+      color: var(--vs-muted);
+    }
+
+    @supports not (accent-color: auto) {
+      input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        height: 6px;
+        border-radius: 4px;
+        background: var(--vs-border);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">声</div>
+        <div>
+          <h1>声线工作台 · VoiceStudio</h1>
+          <p>本机全引擎总控 · 与桌面端实时共享 roles 角色库与 output 目录</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="gpu-pill">
+          <span class="status-dot" id="gpuDot"></span>
+          <span id="gpuStatusText">准备就绪 · 显存空闲</span>
+        </div>
+        <button type="button" class="btn btn-ghost" id="releaseVramBtn">释放显存</button>
+        <button type="button" class="btn btn-ghost" id="openLogBtn">日志</button>
+        <button type="button" class="btn" id="openOutputBtn">📂 输出目录</button>
+        <div class="seg-group" role="group" aria-label="外观主题">
+          <button type="button" class="seg-btn theme-btn" data-scheme="light dark" aria-pressed="true">跟随系统</button>
+          <button type="button" class="seg-btn theme-btn" data-scheme="light" aria-pressed="false">浅色</button>
+          <button type="button" class="seg-btn theme-btn" data-scheme="dark" aria-pressed="false">深色</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Main Studio Card -->
+      <div class="card">
+        <div class="role-section">
+          <div class="section-head">
+            <span class="section-title" id="roleSectionLabel">当前可用角色 · GPT-SoVITS v5</span>
+            <button type="button" class="btn" id="openImportBtn" style="padding: 5px 11px; font-size: 12px;">+ 导入角色…</button>
+          </div>
+          <div class="role-cards" id="roleCardsHost"></div>
+        </div>
+
+        <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="声线工作台功能">
+          <button type="button" role="tab" id="tab-tts" aria-selected="true" focusgroupstart>🎙️ 角色配音</button>
+          <button type="button" role="tab" id="tab-vc" aria-selected="false">🎵 AI 翻唱与变声</button>
+          <button type="button" role="tab" id="tab-live" aria-selected="false">⚡ 实时变声</button>
+        </div>
+
+        <!-- Panel 1: TTS -->
+        <section role="tabpanel" id="panel-tts" aria-labelledby="tab-tts">
+          <div class="panel-body">
+            <div class="controls-row">
+              <div class="engine-pills" id="enginePillsHost" role="group" aria-label="配音引擎选择">
+                <button type="button" class="engine-pill" data-engine="gsv5" aria-pressed="true">
+                  GPT-SoVITS v5 <span class="pill-new">新增</span>
+                </button>
+                <button type="button" class="engine-pill" data-engine="bert" aria-pressed="false">
+                  BertVITS2pp v1.1
+                </button>
+                <button type="button" class="engine-pill" data-engine="tts" aria-pressed="false">
+                  GPT-SoVITS v2
+                </button>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <label for="langSelect" style="font-size: 12px; color: var(--vs-muted); font-weight: 600;">合成语种</label>
+                <select id="langSelect"></select>
+              </div>
+            </div>
+
+            <div>
+              <textarea id="ttsScript" placeholder="输入要合成的台词，按 Ctrl + Enter 快捷生成…">早上好，今天也要好好照顾自己。</textarea>
+            </div>
+            <div class="editor-foot">
+              <span id="engineHint">GPT-SoVITS v5 (48kHz 声码器) · 支持中英日跨语种自然混读</span>
+              <div style="display: flex; align-items: center; gap: 6px; flex: none;">
+                <button type="button" class="btn btn-ghost" id="clearScriptBtn">清空</button>
+                <span id="charCount">16 / 2000</span>
+              </div>
+            </div>
+
+            <!-- GSV v5 Parameters -->
+            <div class="param-box" id="gsv5ParamBox">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 12px;">GPT-SoVITS v5 推理参数</strong>
+                <button type="button" class="btn btn-ghost" id="resetGsv5Btn">重置默认</button>
+              </div>
+              <div class="param-grid">
+                <label class="param-field">
+                  <span>语速 <em id="lblG5Speed" style="font-style:normal;">1.00x</em></span>
+                  <input type="range" id="g5Speed" min="0.50" max="2.00" step="0.05" value="1.00" />
+                </label>
+                <label class="param-field">
+                  <span>CFM 采样步数 <em id="lblG5Steps" style="font-style:normal;">32 步</em></span>
+                  <input type="range" id="g5Steps" min="8" max="64" step="4" value="32" />
+                </label>
+                <label class="param-field">
+                  <span>Temperature <em id="lblG5Temp" style="font-style:normal;">1.00</em></span>
+                  <input type="range" id="g5Temp" min="0.10" max="1.50" step="0.05" value="1.00" />
+                </label>
+                <label class="param-field">
+                  <span>Top-K <em id="lblG5TopK" style="font-style:normal;">15</em></span>
+                  <input type="range" id="g5TopK" min="1" max="50" step="1" value="15" />
+                </label>
+              </div>
+            </div>
+
+            <!-- BertVITS2pp Parameters -->
+            <div class="param-box" id="bertParamBox" hidden>
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <strong style="font-size: 12px;">BertVITS2pp 合成参数</strong>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <label style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; cursor: pointer;">
+                    <input type="checkbox" id="bertQualityB" /> B 版音质优化
+                  </label>
+                  <button type="button" class="btn btn-ghost" id="resetBertBtn">重置默认</button>
+                </div>
+              </div>
+              <div class="param-grid">
+                <label class="param-field">
+                  <span>语速 <em id="lblBLen" style="font-style:normal;">1.00</em></span>
+                  <input type="range" id="bLen" min="0.50" max="2.00" step="0.05" value="1.00" />
+                </label>
+                <label class="param-field">
+                  <span>情感 <em id="lblBNoise" style="font-style:normal;">0.60</em></span>
+                  <input type="range" id="bNoise" min="0.00" max="1.50" step="0.05" value="0.60" />
+                </label>
+                <label class="param-field">
+                  <span>时长 <em id="lblBNoiseW" style="font-style:normal;">0.80</em></span>
+                  <input type="range" id="bNoiseW" min="0.00" max="1.50" step="0.05" value="0.80" />
+                </label>
+                <label class="param-field">
+                  <span>SDP <em id="lblBSdp" style="font-style:normal;">0.50</em></span>
+                  <input type="range" id="bSdp" min="0.00" max="1.00" step="0.05" value="0.50" />
+                </label>
+                <label class="param-field">
+                  <span>句停顿 <em id="lblBSent" style="font-style:normal;">0.20s</em></span>
+                  <input type="range" id="bSent" min="0.00" max="2.00" step="0.05" value="0.20" />
+                </label>
+                <label class="param-field">
+                  <span>逗停顿 <em id="lblBClause" style="font-style:normal;">0.10s</em></span>
+                  <input type="range" id="bClause" min="0.00" max="1.00" step="0.05" value="0.10" />
+                </label>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; font-size: 12px;">
+                <label>随机种子 <input type="text" id="bSeed" placeholder="留空随机" style="width: 110px; padding: 5px 8px;" /></label>
+                <label style="display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
+                  <input type="checkbox" id="bSeedLock" /> 锁定种子
+                </label>
+                <div id="bExcludeWrap" hidden>
+                  <span style="color: var(--vs-muted);">混读排除：</span>
+                  <label><input type="checkbox" class="b-excl" value="chinese" /> 中文</label>
+                  <label><input type="checkbox" class="b-excl" value="japanese" /> 日文</label>
+                  <label><input type="checkbox" class="b-excl" value="english" /> 英文</label>
+                  <label><input type="checkbox" class="b-excl" value="korean" /> 韩文</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-bar">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <button type="button" class="btn btn-primary" id="synthBtn">✨ 生成配音 (Ctrl+Enter)</button>
+                <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--vs-muted); cursor: pointer;">
+                  <input type="checkbox" id="autoplayChk" checked /> 生成后自动试听
+                </label>
+              </div>
+              <span id="roleSummaryHint" style="font-size: 12px; color: var(--vs-muted);"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 2: AI Cover & VC -->
+        <section role="tabpanel" id="panel-vc" aria-labelledby="tab-vc" hidden="until-found">
+          <div class="panel-body">
+            <div class="controls-row">
+              <div class="engine-pills" role="group" aria-label="翻唱与变声引擎">
+                <button type="button" class="engine-pill vc-engine-pill" data-vc-engine="vc" aria-pressed="true">DDSP 6.1 (经典兼容)</button>
+                <button type="button" class="engine-pill vc-engine-pill" data-vc-engine="vc63" aria-pressed="false">DDSP 6.3 <span class="pill-new">新版</span></button>
+              </div>
+              <span id="vcEngineDesc" style="font-size: 12px; color: var(--vs-muted);">DDSP 6.1 · RectifiedFlow 20 步 · 兼容朽木冬子等 6.1 权重</span>
+            </div>
+            <input type="file" id="vcFileInput" accept=".wav,.flac,.mp3,.ogg,.m4a,.aac,audio/*" hidden />
+            <div class="dropzone" id="vcDropzone" tabindex="0" role="button" aria-label="选择或拖拽待转换音频文件">
+              <div style="font-size: 24px; margin-bottom: 4px;">🎶</div>
+              <div style="font-weight: 600;" id="vcFileName">拖拽音频文件到这里，或点击选择本地录音 / 歌曲</div>
+              <div style="font-size: 12px; color: var(--vs-muted); margin-top: 4px;">支持 WAV / FLAC / MP3 / OGG / M4A / AAC（1 秒至 10 分钟，自动保存至 output）</div>
+            </div>
+
+            <div class="mode-grid">
+              <label class="mode-card">
+                <input type="radio" name="vc_mode" value="song" checked />
+                <div>
+                  <strong style="font-size: 13px; display: block;">完整歌曲翻唱</strong>
+                  <span style="font-size: 12px; color: var(--vs-muted);">MDX HQ3 自动分离伴奏，DDSP 6.1 转换人声后混回伴奏</span>
+                </div>
+              </label>
+              <label class="mode-card">
+                <input type="radio" name="vc_mode" value="voice" />
+                <div>
+                  <strong style="font-size: 13px; display: block;">纯人声干轨变声</strong>
+                  <span style="font-size: 12px; color: var(--vs-muted);">跳过伴奏分离，直接对清唱或讲话录音转换角色音色</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="param-box">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div>
+                  <strong style="font-size: 13px;">人声移调（半音）：<span id="pitchVal">0</span></strong>
+                  <div style="font-size: 11px; color: var(--vs-muted);">0 为原调，男转女常用 +12（升八度），女转男常用 -12</div>
+                </div>
+                <div style="display: flex; gap: 6px;">
+                  <button type="button" class="btn" data-pitch="-12">-12</button>
+                  <button type="button" class="btn" data-pitch="0">0 原调</button>
+                  <button type="button" class="btn" data-pitch="12">+12</button>
+                </div>
+              </div>
+              <input type="range" id="pitchRange" min="-24" max="24" step="1" value="0" style="width: 100%; margin-top: 10px;" />
+            </div>
+
+            <div class="action-bar">
+              <button type="button" class="btn btn-primary" id="vcStartBtn">🎵 开始 AI 翻唱转换</button>
+              <span id="vcFooterHint" style="font-size: 12px; color: var(--vs-muted);">DDSP-SVC 6.1 · RectifiedFlow 20 步 · FCPE 音高提取</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 3: Live VC -->
+        <section role="tabpanel" id="panel-live" aria-labelledby="tab-live" hidden="until-found">
+          <div class="panel-body">
+            <div class="controls-row">
+              <div class="engine-pills" role="group" aria-label="实时变声引擎">
+                <button type="button" class="engine-pill vc-engine-pill" data-vc-engine="vc" aria-pressed="true">DDSP 6.1</button>
+                <button type="button" class="engine-pill vc-engine-pill" data-vc-engine="vc63" aria-pressed="false">DDSP 6.3 <span class="pill-new">新版</span></button>
+              </div>
+              <span style="font-size: 12px; color: var(--vs-muted);">6.1 与 6.3 模型权重互不兼容，按角色版本选择</span>
+            </div>
+            <div class="route-flow">
+              <div class="route-node">
+                <strong>1. 物理麦克风 (MME)</strong>
+                先戴好耳机防回啸，面板输入端选物理麦克风
+              </div>
+              <div class="route-node">
+                <strong>2. DDSP 6.1 实时流</strong>
+                保留 44100 Hz · FCPE · 预设起点及 10 步，切分 0.20–0.30s
+              </div>
+              <div class="route-node">
+                <strong>3. 虚拟声卡输出</strong>
+                面板输出选 CABLE Input，QQ/游戏麦克风选 CABLE Output
+              </div>
+            </div>
+            <div class="param-box" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+              <div>
+                <strong style="font-size: 13px;">本机声卡实时变声面板联动</strong>
+                <div style="font-size: 12px; color: var(--vs-muted);">点击后将自动释放常驻配音显存，并在本机桌面弹出预载当前角色权重的 DDSP 变声面板</div>
+              </div>
+              <button type="button" class="btn btn-primary" id="launchLiveBtn">🎛️ 弹出本机实时变声面板</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Shared Live Task Status Strip -->
+        <div style="padding: 0 18px 18px;">
+          <div class="task-banner" id="taskBanner">
+            <div style="display: flex; justify-content: space-between; gap: 10px;">
+              <span id="taskStageText">准备就绪 · 生成的 WAV 将自动保存至 output 目录</span>
+              <span id="taskPctText" style="font-variant-numeric: tabular-nums; color: var(--vs-muted);"></span>
+            </div>
+            <progress id="taskProgress" max="100" value="0" hidden></progress>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Real Waveform Player & Output History -->
+      <aside class="right-col">
+        <div class="card player-card">
+          <div class="section-head" style="margin-bottom: 4px;">
+            <span class="section-title">波形试听台</span>
+            <span style="font-size: 11px; color: var(--vs-ok);" id="playerBadge">就绪</span>
+          </div>
+          <div class="now-title" id="nowPlayingTitle">尚无选中的录音</div>
+          <div class="now-sub" id="nowPlayingSub">生成配音或点击下方历史记录即可试听</div>
+
+          <audio id="audioEl" preload="metadata"></audio>
+          <div class="waveform" id="waveformHost" title="点击波形任意位置跳转播放进度"></div>
+
+          <div class="player-controls">
+            <div style="display: flex; gap: 6px;">
+              <button type="button" class="btn btn-primary" id="playToggleBtn" style="padding: 7px 15px;" disabled>▶ 试听</button>
+              <button type="button" class="btn" id="locateFileBtn" disabled>定位文件</button>
+              <a class="btn" id="downloadLink" href="#" download hidden>下载</a>
+            </div>
+            <span style="font-size: 12px; font-variant-numeric: tabular-nums; color: var(--vs-muted);" id="timeReadout">00:00 / 00:00</span>
+          </div>
+        </div>
+
+        <div class="card history-card">
+          <div class="section-head" style="margin-bottom: 2px;">
+            <span class="section-title">最近生成记录 (output/)</span>
+            <button type="button" class="btn btn-ghost" id="refreshHistoryBtn">刷新</button>
+          </div>
+          <div class="history-list" id="historyListHost"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Native Role Import Modal Dialog -->
+  <dialog id="importDialog" closedby="any" aria-labelledby="importDialogTitle">
+    <form id="importForm" class="dlg-inner">
+      <div class="dlg-head">
+        <h2 id="importDialogTitle">导入角色</h2>
+        <button type="button" class="btn btn-ghost" id="closeImportBtn" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div id="importHintText" style="font-size: 12px; color: var(--vs-muted);"></div>
+      <div class="form-row">
+        <label for="impName">角色名称（1–40 字，同类模型不可重名）</label>
+        <input type="text" id="impName" required maxlength="40" placeholder="例如：奇尔沙治 / 猫姬 v5" />
+      </div>
+      <div id="impFilesHost" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      <div id="impPromptBlock" style="display: flex; flex-direction: column; gap: 10px;">
+        <div class="form-row">
+          <label for="impLang">参考录音实际语种</label>
+          <select id="impLang"></select>
+        </div>
+        <div class="form-row">
+          <label for="impPrompt">参考录音台词（须与参考 WAV 内容一致）</label>
+          <input type="text" id="impPrompt" maxlength="300" placeholder="填写参考录音的准确台词…" />
+        </div>
+      </div>
+      <div id="importErrorMsg" style="font-size: 12px; color: var(--vs-err);" hidden></div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px;">
+        <button type="button" class="btn" id="cancelImportBtn">取消</button>
+        <button type="submit" class="btn btn-primary" id="submitImportBtn">导入并选中</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const importDialog = document.getElementById("importDialog");
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      importDialog.addEventListener("click", (event) => {
+        if (event.target !== importDialog) return;
+        const r = importDialog.getBoundingClientRect();
+        const inside = r.top <= event.clientY && event.clientY <= r.top + r.height &&
+                       r.left <= event.clientX && event.clientX <= r.left + r.width;
+        if (!inside) importDialog.close();
+      });
+    }
+    document.getElementById("closeImportBtn").addEventListener("click", () => importDialog.close());
+    document.getElementById("cancelImportBtn").addEventListener("click", () => importDialog.close());
+
+    // Theme Switcher
+    const metaScheme = document.querySelector('meta[name="color-scheme"]');
+    const themeBtns = document.querySelectorAll(".theme-btn");
+    function syncThemeButtons() {
+      const cur = metaScheme.content || "light dark";
+      themeBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.scheme === cur)));
+    }
+    syncThemeButtons();
+    themeBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.scheme;
+        metaScheme.content = val;
+        try {
+          if (val === "light dark") localStorage.removeItem("vs-color-scheme");
+          else localStorage.setItem("vs-color-scheme", val);
+        } catch {}
+        syncThemeButtons();
+      });
+    });
+
+    // App State
+    let STATE = {
+      engines: [],
+      catalogs: { gsv5: [], bert: [], tts: [], vc: [], vc63: [] },
+      selected: { engine: "gsv5", vc_engine: "vc", gsv5: "", bert: "", tts: "", vc: "", vc63: "" },
+      bert_params: {},
+      gsv5_params: {},
+      outputs: [],
+      resident: null,
+      task: { busy: false }
+    };
+    let currentTab = "tab-tts";
+    let vcSelectedFile = null;
+    let currentTrackName = null;
+    let currentTrackIsOutput = false;
+    let pollTimer = null;
+    let audioCtx = null;
+    let decodeSeq = 0;
+
+    const ENGINE_LABELS = {
+      gsv5: "GPT-SoVITS v5",
+      bert: "BertVITS2pp v1.1",
+      tts: "GPT-SoVITS v2",
+      vc: "DDSP-SVC 6.1 (翻唱与实时变声共用)",
+      vc63: "DDSP-SVC 6.3 (新版流匹配 · PC-NSF-HiFiGAN)"
+    };
+
+    function activeFamily() {
+      return currentTab === "tab-tts" ? STATE.selected.engine : (STATE.selected.vc_engine || "vc");
+    }
+
+    async function apiPost(url, payload) {
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload || {})
+      });
+      const data = await resp.json();
+      if (!resp.ok || data.ok === false) throw new Error(data.error || `请求失败 (${resp.status})`);
+      return data;
+    }
+
+    // Waveform Setup (32 bars)
+    const WAVE_BAR_COUNT = 32;
+    const waveformHost = document.getElementById("waveformHost");
+    const waveBars = [];
+    for (let i = 0; i < WAVE_BAR_COUNT; i++) {
+      const b = document.createElement("div");
+      b.className = "wave-bar";
+      b.style.height = "22%";
+      waveformHost.appendChild(b);
+      waveBars.push(b);
+    }
+
+    const audioEl = document.getElementById("audioEl");
+    function fmtTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    async function decodePeaks(url) {
+      const seq = ++decodeSeq;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const resp = await fetch(url);
+        const buf = await resp.arrayBuffer();
+        const decoded = await audioCtx.decodeAudioData(buf);
+        if (seq !== decodeSeq) return;
+        const ch = decoded.getChannelData(0);
+        const block = Math.max(1, Math.floor(ch.length / WAVE_BAR_COUNT));
+        const peaks = [];
+        let maxPeak = 0.01;
+        for (let i = 0; i < WAVE_BAR_COUNT; i++) {
+          let p = 0;
+          const start = i * block;
+          const end = Math.min(ch.length, start + block);
+          const stride = Math.max(1, Math.floor((end - start) / 400));
+          for (let j = start; j < end; j += stride) {
+            const a = Math.abs(ch[j]);
+            if (a > p) p = a;
+          }
+          peaks.push(p);
+          if (p > maxPeak) maxPeak = p;
+        }
+        waveBars.forEach((bar, i) => {
+          const pct = Math.max(12, Math.round((peaks[i] / maxPeak) * 94));
+          bar.style.height = pct + "%";
+        });
+      } catch {
+        if (seq !== decodeSeq) return;
+        waveBars.forEach((bar, i) => {
+          bar.style.height = (20 + ((i * 37) % 65)) + "%";
+        });
+      }
+    }
+
+    function loadAudioTrack({ url, title, sub, badge, outputName = null, autoplay = false }) {
+      currentTrackName = outputName;
+      currentTrackIsOutput = Boolean(outputName);
+      document.getElementById("nowPlayingTitle").textContent = title;
+      document.getElementById("nowPlayingSub").textContent = sub;
+      document.getElementById("playerBadge").textContent = badge || "WAV";
+      document.getElementById("playToggleBtn").disabled = false;
+      document.getElementById("locateFileBtn").disabled = !currentTrackIsOutput;
+      const dl = document.getElementById("downloadLink");
+      if (currentTrackIsOutput) {
+        dl.href = url;
+        dl.download = outputName;
+        dl.hidden = false;
+      } else {
+        dl.hidden = true;
+      }
+      audioEl.src = url;
+      decodePeaks(url);
+      renderHistory();
+      if (autoplay) {
+        audioEl.play().catch(() => {});
+      }
+    }
+
+    audioEl.addEventListener("timeupdate", () => {
+      const dur = audioEl.duration || 0;
+      const cur = audioEl.currentTime || 0;
+      document.getElementById("timeReadout").textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+      const activeCount = dur > 0 ? Math.floor((cur / dur) * WAVE_BAR_COUNT) : 0;
+      waveBars.forEach((b, i) => b.classList.toggle("active", i < activeCount));
+    });
+    audioEl.addEventListener("play", () => {
+      document.getElementById("playToggleBtn").textContent = "⏸ 暂停";
+      renderHistory();
+    });
+    audioEl.addEventListener("pause", () => {
+      document.getElementById("playToggleBtn").textContent = "▶ 试听";
+      renderHistory();
+    });
+    audioEl.addEventListener("ended", () => {
+      document.getElementById("playToggleBtn").textContent = "▶ 试听";
+      waveBars.forEach(b => b.classList.remove("active"));
+      renderHistory();
+    });
+
+    waveformHost.addEventListener("click", (e) => {
+      if (!audioEl.src || !Number.isFinite(audioEl.duration) || audioEl.duration <= 0) return;
+      const rect = waveformHost.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audioEl.currentTime = ratio * audioEl.duration;
+      if (audioEl.paused) audioEl.play().catch(() => {});
+    });
+
+    document.getElementById("playToggleBtn").addEventListener("click", () => {
+      if (!audioEl.src) return;
+      if (audioEl.paused) audioEl.play().catch(() => {});
+      else audioEl.pause();
+    });
+
+    document.getElementById("locateFileBtn").addEventListener("click", async () => {
+      if (!currentTrackName) return;
+      try { await apiPost("/api/local/locate", { name: currentTrackName }); } catch (err) { alert(err.message); }
+    });
+
+    // Render GPU & Resident Pill
+    function renderResidentStatus() {
+      const dot = document.getElementById("gpuDot");
+      const txt = document.getElementById("gpuStatusText");
+      const relBtn = document.getElementById("releaseVramBtn");
+      if (STATE.task && STATE.task.busy) {
+        dot.dataset.tone = "run";
+        txt.textContent = "GPU 推理执行中…";
+        relBtn.disabled = true;
+      } else if (STATE.resident) {
+        dot.dataset.tone = "ok";
+        txt.textContent = `常驻显存：${ENGINE_LABELS[STATE.resident] || STATE.resident}`;
+        relBtn.disabled = false;
+      } else {
+        dot.dataset.tone = "ok";
+        txt.textContent = "准备就绪 · 显存空闲";
+        relBtn.disabled = true;
+      }
+    }
+
+    // Render Role Cards
+    function renderRoles() {
+      const fam = activeFamily();
+      const list = STATE.catalogs[fam] || [];
+      const selectedName = STATE.selected[fam] || (list[0] && list[0].name) || "";
+      STATE.selected[fam] = selectedName;
+
+      document.getElementById("roleSectionLabel").textContent = `当前可用角色 · ${ENGINE_LABELS[fam]}`;
+      const host = document.getElementById("roleCardsHost");
+      host.innerHTML = "";
+      if (!list.length) {
+        host.innerHTML = `<div style="grid-column: 1 / -1; padding: 12px 14px; border-radius: 11px; border: 1px dashed var(--vs-border); color: var(--vs-muted); font-size: 12px;">暂无 ${ENGINE_LABELS[fam]} 角色模型，点击右上角「+ 导入角色…」导入配套模型文件即可使用。</div>`;
+      }
+      list.forEach(r => {
+        const card = document.createElement("div");
+        card.className = "role-card";
+        card.dataset.selected = String(r.name === selectedName);
+        card.tabIndex = 0;
+        card.innerHTML = `
+          <div class="role-avatar"></div>
+          <div class="role-meta">
+            <div class="role-name"></div>
+            <div class="role-tag"></div>
+          </div>
+        `;
+        card.querySelector(".role-avatar").textContent = r.avatar || "声";
+        card.querySelector(".role-name").textContent = r.name;
+        card.querySelector(".role-tag").textContent = r.summary;
+
+        if (r.has_ref && fam !== "vc") {
+          const refBtn = document.createElement("button");
+          refBtn.type = "button";
+          refBtn.className = "ref-play-btn";
+          refBtn.textContent = "▶ 参考";
+          refBtn.title = "试听该角色的参考录音";
+          refBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            const url = `/api/audio/ref/${encodeURIComponent(fam)}/${encodeURIComponent(r.name)}`;
+            loadAudioTrack({
+              url,
+              title: `参考音 · ${r.name}`,
+              sub: r.summary,
+              badge: "参考 WAV",
+              outputName: null,
+              autoplay: true
+            });
+          });
+          card.appendChild(refBtn);
+        }
+
+        card.addEventListener("click", async () => {
+          STATE.selected[fam] = r.name;
+          renderRoles();
+          try { await apiPost("/api/select", { kind: fam, name: r.name }); } catch {}
+        });
+        host.appendChild(card);
+      });
+
+      const activeObj = list.find(it => it.name === selectedName);
+      document.getElementById("roleSummaryHint").textContent = activeObj ? activeObj.summary : "请先导入角色模型";
+    }
+
+    // Render Engine & Languages
+    function renderEngineControls() {
+      const eng = STATE.selected.engine;
+      document.querySelectorAll(".engine-pill").forEach(p => {
+        p.setAttribute("aria-pressed", String(p.dataset.engine === eng));
+      });
+      const engMeta = STATE.engines.find(e => e.id === eng) || { languages: ["中文", "日文"] };
+      const langSel = document.getElementById("langSelect");
+      const prev = langSel.value;
+      langSel.innerHTML = "";
+      engMeta.languages.forEach(l => {
+        const opt = document.createElement("option");
+        opt.value = l;
+        opt.textContent = l;
+        langSel.appendChild(opt);
+      });
+      if (engMeta.languages.includes(prev)) langSel.value = prev;
+      else langSel.value = engMeta.languages[0];
+
+      document.getElementById("gsv5ParamBox").hidden = eng !== "gsv5";
+      document.getElementById("bertParamBox").hidden = eng !== "bert";
+      document.getElementById("bExcludeWrap").hidden = !(eng === "bert" && langSel.value === "自动混读");
+
+      const autoplay = eng === "gsv5" ? STATE.gsv5_params.autoplay : (eng === "bert" ? STATE.bert_params.autoplay : true);
+      document.getElementById("autoplayChk").checked = autoplay !== false;
+      const vcEng = STATE.selected.vc_engine || "vc";
+      document.querySelectorAll(".vc-engine-pill").forEach(p => {
+        p.setAttribute("aria-pressed", String(p.dataset.vcEngine === vcEng));
+      });
+      const is63 = vcEng === "vc63";
+      document.getElementById("vcEngineDesc").textContent = is63
+        ? "DDSP 6.3 · 双路径流匹配 + PC-NSF-HiFiGAN 2025.02 · 仅支持 6.3 权重"
+        : "DDSP 6.1 · RectifiedFlow 20 步 · 兼容朽木冬子等 6.1 权重";
+      document.getElementById("vcFooterHint").textContent = is63
+        ? "DDSP-SVC 6.3 · RectifiedFlow 50 步 · PC-NSF-HiFiGAN 44.1kHz"
+        : "DDSP-SVC 6.1 · RectifiedFlow 20 步 · FCPE 音高提取";
+      updateScriptMeta();
+      renderRoles();
+    }
+
+    function updateScriptMeta() {
+      const eng = STATE.selected.engine;
+      const text = document.getElementById("ttsScript").value.trim();
+      const limit = eng === "bert" ? 20000 : (eng === "gsv5" ? 2000 : 600);
+      const countEl = document.getElementById("charCount");
+      const hintEl = document.getElementById("engineHint");
+      countEl.textContent = `${text.length} / ${limit}`;
+      const hasAsciiInV2Zh = eng === "tts" && document.getElementById("langSelect").value === "中文" && /[A-Za-z]/.test(text);
+      if (text.length > limit) {
+        countEl.style.color = "var(--vs-err)";
+        hintEl.textContent = `字数已超过 ${limit} 字上限，请精简后再生成。`;
+        hintEl.style.color = "var(--vs-err)";
+      } else if (hasAsciiInV2Zh) {
+        hintEl.textContent = "GPT-SoVITS v2 中文模式检测到英文字母，请改成中文读音，或切换到 GPT-SoVITS v5 / BertVITS2pp。";
+        hintEl.style.color = "var(--vs-err)";
+      } else {
+        countEl.style.color = "var(--vs-muted)";
+        hintEl.style.color = "var(--vs-muted)";
+        if (eng === "gsv5") hintEl.textContent = "GPT-SoVITS v5 (48kHz 声码器 · 常驻显存) · 支持中英日跨语种自然混读，Ctrl+Enter 快捷生成";
+        else if (eng === "bert") hintEl.textContent = "BertVITS2pp v1.1 常驻显存秒出 · 支持最长 20000 字自动分句与 B 版音质优化";
+        else hintEl.textContent = "GPT-SoVITS v2 经典引擎 · 每次最多 600 字，中文模式请将英文字母写成中文读音";
+      }
+    }
+
+    // Bind Parameter Controls
+    function fillParamsToUI() {
+      const g = STATE.gsv5_params || {};
+      const setSlider = (id, lblId, val, fmt) => {
+        const el = document.getElementById(id);
+        if (val !== undefined) el.value = val;
+        document.getElementById(lblId).textContent = fmt(Number(el.value));
+      };
+      setSlider("g5Speed", "lblG5Speed", g.speed_factor ?? 1.0, v => v.toFixed(2) + "x");
+      setSlider("g5Steps", "lblG5Steps", g.sample_steps ?? 32, v => v + " 步");
+      setSlider("g5Temp", "lblG5Temp", g.temperature ?? 1.0, v => v.toFixed(2));
+      setSlider("g5TopK", "lblG5TopK", g.top_k ?? 15, v => String(v));
+
+      const b = STATE.bert_params || {};
+      setSlider("bLen", "lblBLen", b.length_scale ?? 1.0, v => v.toFixed(2));
+      setSlider("bNoise", "lblBNoise", b.noise_scale ?? 0.6, v => v.toFixed(2));
+      setSlider("bNoiseW", "lblBNoiseW", b.noise_scale_w ?? 0.8, v => v.toFixed(2));
+      setSlider("bSdp", "lblBSdp", b.sdp_ratio ?? 0.5, v => v.toFixed(2));
+      setSlider("bSent", "lblBSent", b.sentence_pause ?? 0.2, v => v.toFixed(2) + "s");
+      setSlider("bClause", "lblBClause", b.clause_pause ?? 0.1, v => v.toFixed(2) + "s");
+      document.getElementById("bSeed").value = b.seed ?? "";
+      document.getElementById("bSeedLock").checked = Boolean(b.seed_locked);
+      document.getElementById("bertQualityB").checked = Boolean(b.quality_b);
+      const ex = new Set(b.exclude_languages || []);
+      document.querySelectorAll(".b-excl").forEach(chk => { chk.checked = ex.has(chk.value); });
+      syncQualityBDisabled();
+    }
+
+    function syncQualityBDisabled() {
+      const q = document.getElementById("bertQualityB").checked;
+      [["bNoise", "lblBNoise", 0.39], ["bNoiseW", "lblBNoiseW", 0.48], ["bSdp", "lblBSdp", 0.35]].forEach(([id, lbl, preset]) => {
+        const el = document.getElementById(id);
+        el.disabled = q;
+        if (q) document.getElementById(lbl).textContent = preset.toFixed(2);
+        else document.getElementById(lbl).textContent = Number(el.value).toFixed(2);
+      });
+    }
+    document.getElementById("bertQualityB").addEventListener("change", () => { syncQualityBDisabled(); saveCurrentParams(); });
+
+    function collectGsv5Params() {
+      return {
+        speed_factor: Number(document.getElementById("g5Speed").value),
+        sample_steps: Number(document.getElementById("g5Steps").value),
+        temperature: Number(document.getElementById("g5Temp").value),
+        top_k: Number(document.getElementById("g5TopK").value),
+        autoplay: document.getElementById("autoplayChk").checked
+      };
+    }
+
+    function collectBertParams(forSynth = true) {
+      const q = document.getElementById("bertQualityB").checked;
+      const usePreset = q && forSynth;
+      const seedTxt = document.getElementById("bSeed").value.trim();
+      const locked = document.getElementById("bSeedLock").checked;
+      return {
+        length_scale: Number(document.getElementById("bLen").value),
+        noise_scale: usePreset ? 0.39 : Number(document.getElementById("bNoise").value),
+        noise_scale_w: usePreset ? 0.48 : Number(document.getElementById("bNoiseW").value),
+        sdp_ratio: usePreset ? 0.35 : Number(document.getElementById("bSdp").value),
+        sentence_pause: Number(document.getElementById("bSent").value),
+        clause_pause: Number(document.getElementById("bClause").value),
+        seed: (locked && seedTxt !== "" && !Number.isNaN(Number(seedTxt))) ? Number(seedTxt) : null,
+        seed_text: seedTxt,
+        seed_locked: locked,
+        quality_b: q,
+        autoplay: document.getElementById("autoplayChk").checked,
+        exclude_languages: Array.from(document.querySelectorAll(".b-excl:checked")).map(c => c.value),
+        speaker_id: 0
+      };
+    }
+
+    async function saveCurrentParams() {
+      const eng = STATE.selected.engine;
+      if (eng === "gsv5") {
+        STATE.gsv5_params = collectGsv5Params();
+        try { await apiPost("/api/params", { kind: "gsv5", params: STATE.gsv5_params }); } catch {}
+      } else if (eng === "bert") {
+        const p = collectBertParams(false);
+        STATE.bert_params = { ...p, seed: p.seed_text };
+        try { await apiPost("/api/params", { kind: "bert", params: STATE.bert_params }); } catch {}
+      }
+    }
+
+    [
+      ["g5Speed", "lblG5Speed", v => v.toFixed(2) + "x"],
+      ["g5Steps", "lblG5Steps", v => v + " 步"],
+      ["g5Temp", "lblG5Temp", v => v.toFixed(2)],
+      ["g5TopK", "lblG5TopK", v => String(v)],
+      ["bLen", "lblBLen", v => v.toFixed(2)],
+      ["bNoise", "lblBNoise", v => v.toFixed(2)],
+      ["bNoiseW", "lblBNoiseW", v => v.toFixed(2)],
+      ["bSdp", "lblBSdp", v => v.toFixed(2)],
+      ["bSent", "lblBSent", v => v.toFixed(2) + "s"],
+      ["bClause", "lblBClause", v => v.toFixed(2) + "s"]
+    ].forEach(([id, lbl, fmt]) => {
+      const el = document.getElementById(id);
+      el.addEventListener("input", () => { document.getElementById(lbl).textContent = fmt(Number(el.value)); });
+      el.addEventListener("change", saveCurrentParams);
+    });
+    document.querySelectorAll(".b-excl, #bSeedLock, #autoplayChk").forEach(el => el.addEventListener("change", saveCurrentParams));
+    document.getElementById("bSeed").addEventListener("change", saveCurrentParams);
+
+    document.getElementById("resetGsv5Btn").addEventListener("click", () => {
+      STATE.gsv5_params = { speed_factor: 1.0, sample_steps: 32, temperature: 1.0, top_k: 15, autoplay: true };
+      fillParamsToUI();
+      saveCurrentParams();
+    });
+    document.getElementById("resetBertBtn").addEventListener("click", () => {
+      STATE.bert_params = { length_scale: 1.0, noise_scale: 0.6, noise_scale_w: 0.8, sdp_ratio: 0.5, sentence_pause: 0.2, clause_pause: 0.1, seed: "", seed_locked: false, quality_b: false, autoplay: true, exclude_languages: [] };
+      fillParamsToUI();
+      saveCurrentParams();
+    });
+
+    // History List
+    function renderHistory() {
+      const host = document.getElementById("historyListHost");
+      host.innerHTML = "";
+      if (!STATE.outputs.length) {
+        host.innerHTML = `<div style="font-size: 12px; color: var(--vs-muted); padding: 10px 4px;">output 目录暂无已生成的 WAV 文件</div>`;
+        return;
+      }
+      STATE.outputs.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "history-item";
+        const isCur = currentTrackName === item.name;
+        row.dataset.playing = String(isCur);
+        const khz = item.sample_rate ? `${(item.sample_rate / 1000).toFixed(1)} kHz` : "WAV";
+        const dur = item.duration ? `${item.duration.toFixed(1)}s` : "";
+        row.innerHTML = `
+          <div class="history-info">
+            <div class="history-name"></div>
+            <div class="history-meta"></div>
+          </div>
+          <span style="font-size: 12px; color: var(--vs-accent); font-weight: 600;">${isCur && !audioEl.paused ? "播放中" : "▶"}</span>
+        `;
+        row.querySelector(".history-name").textContent = item.name;
+        row.querySelector(".history-meta").textContent = [khz, dur].filter(Boolean).join(" · ");
+        row.addEventListener("click", () => {
+          loadAudioTrack({
+            url: `/api/audio/output/${encodeURIComponent(item.name)}`,
+            title: item.name,
+            sub: `本地输出 · ${khz} · ${dur}`,
+            badge: khz,
+            outputName: item.name,
+            autoplay: true
+          });
+        });
+        host.appendChild(row);
+      });
+    }
+
+    // Tabs Navigation
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = tabs.map(t => document.getElementById("panel-" + t.id.replace("tab-", "")));
+    function selectTab(selected) {
+      currentTab = selected.id;
+      tabs.forEach((tab, i) => {
+        const isSel = tab === selected;
+        tab.setAttribute("aria-selected", String(isSel));
+        tab.toggleAttribute("focusgroupstart", isSel);
+        if (isSel) panels[i].removeAttribute("hidden");
+        else panels[i].setAttribute("hidden", "until-found");
+      });
+      renderRoles();
+    }
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => selectTab(tab));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const next = tabs[(idx + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+          next.focus();
+          selectTab(next);
+        }
+      });
+    });
+    panels.forEach((p, idx) => p.addEventListener("beforematch", () => selectTab(tabs[idx])));
+
+    document.querySelectorAll(".engine-pill[data-engine]").forEach(pill => {
+      pill.addEventListener("click", async () => {
+        if (STATE.task && STATE.task.busy) return;
+        STATE.selected.engine = pill.dataset.engine;
+        renderEngineControls();
+        try { await apiPost("/api/select", { kind: "engine", name: STATE.selected.engine }); } catch {}
+      });
+    });
+    document.querySelectorAll(".vc-engine-pill").forEach(pill => {
+      pill.addEventListener("click", async () => {
+        if (STATE.task && STATE.task.busy) return;
+        STATE.selected.vc_engine = pill.dataset.vcEngine;
+        renderEngineControls();
+        try { await apiPost("/api/select", { kind: "vc_engine", name: STATE.selected.vc_engine }); } catch {}
+      });
+    });
+    document.getElementById("langSelect").addEventListener("change", () => {
+      document.getElementById("bExcludeWrap").hidden = !(STATE.selected.engine === "bert" && document.getElementById("langSelect").value === "自动混读");
+      updateScriptMeta();
+    });
+    document.getElementById("ttsScript").addEventListener("input", updateScriptMeta);
+    document.getElementById("ttsScript").addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("synthBtn").click();
+      }
+    });
+    document.getElementById("clearScriptBtn").addEventListener("click", () => {
+      const el = document.getElementById("ttsScript");
+      el.value = "";
+      updateScriptMeta();
+      el.focus();
+    });
+
+    // Task Polling & Busy UI
+    function applyTaskSnapshot(task) {
+      STATE.task = task;
+      renderResidentStatus();
+      const banner = document.getElementById("taskBanner");
+      const stg = document.getElementById("taskStageText");
+      const pct = document.getElementById("taskPctText");
+      const bar = document.getElementById("taskProgress");
+
+      document.getElementById("synthBtn").disabled = task.busy;
+      document.getElementById("vcStartBtn").disabled = task.busy;
+      document.getElementById("launchLiveBtn").disabled = task.busy;
+      document.getElementById("openImportBtn").disabled = task.busy;
+
+      if (task.busy) {
+        banner.dataset.tone = "run";
+        stg.textContent = task.stage || "处理中…";
+        bar.hidden = false;
+        if (typeof task.progress === "number") {
+          bar.value = task.progress;
+          pct.textContent = `${task.progress}%`;
+        } else {
+          bar.removeAttribute("value");
+          pct.textContent = "";
+        }
+      } else {
+        bar.hidden = true;
+        pct.textContent = "";
+        if (task.ok === false && task.error) {
+          banner.dataset.tone = "err";
+          stg.textContent = task.error;
+        } else {
+          banner.dataset.tone = "idle";
+          stg.textContent = task.stage || "准备就绪";
+        }
+      }
+    }
+
+    function startTaskPolling(autoplayOnDone) {
+      clearInterval(pollTimer);
+      pollTimer = setInterval(async () => {
+        try {
+          const res = await (await fetch("/api/task")).json();
+          STATE.resident = res.resident;
+          applyTaskSnapshot(res.task);
+          if (!res.task.busy) {
+            clearInterval(pollTimer);
+            if (res.outputs) {
+              STATE.outputs = res.outputs;
+              renderHistory();
+            }
+            if (res.task.ok && res.task.output) {
+              const out = res.task.output;
+              if (out.seed !== undefined && STATE.selected.engine === "bert") {
+                document.getElementById("bSeed").value = String(out.seed);
+                saveCurrentParams();
+              }
+              if (out.name) {
+                const khz = out.sample_rate ? `${(out.sample_rate / 1000).toFixed(1)} kHz` : "WAV";
+                const dur = out.duration ? `${out.duration.toFixed(1)}s` : "";
+                loadAudioTrack({
+                  url: `/api/audio/output/${encodeURIComponent(out.name)}`,
+                  title: out.name,
+                  sub: `最新生成 · ${khz} · ${dur}`,
+                  badge: khz,
+                  outputName: out.name,
+                  autoplay: Boolean(autoplayOnDone)
+                });
+              }
+            }
+          }
+        } catch {}
+      }, 450);
+    }
+
+    // Actions: Synthesize TTS
+    document.getElementById("synthBtn").addEventListener("click", async () => {
+      const eng = STATE.selected.engine;
+      const role = STATE.selected[eng];
+      const language = document.getElementById("langSelect").value;
+      const text = document.getElementById("ttsScript").value.trim();
+      const params = eng === "gsv5" ? collectGsv5Params() : (eng === "bert" ? collectBertParams() : {});
+      const autoplay = document.getElementById("autoplayChk").checked;
+      try {
+        await apiPost("/api/tts", { engine: eng, role, language, text, params });
+        applyTaskSnapshot({ busy: true, stage: "已提交配音任务，正在加载/推理…" });
+        startTaskPolling(autoplay);
+      } catch (err) {
+        applyTaskSnapshot({ busy: false, ok: false, error: err.message });
+      }
+    });
+
+    // Actions: VC Upload & Convert
+    const vcInput = document.getElementById("vcFileInput");
+    const vcDrop = document.getElementById("vcDropzone");
+    function setVcFile(file) {
+      if (!file) return;
+      vcSelectedFile = file;
+      document.getElementById("vcFileName").textContent = `已选音频：${file.name} (${(file.size / 1048576).toFixed(2)} MB)`;
+    }
+    vcDrop.addEventListener("click", () => vcInput.click());
+    vcDrop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vcInput.click(); } });
+    vcInput.addEventListener("change", () => setVcFile(vcInput.files[0]));
+    vcDrop.addEventListener("dragover", (e) => { e.preventDefault(); vcDrop.classList.add("dragover"); });
+    vcDrop.addEventListener("dragleave", () => vcDrop.classList.remove("dragover"));
+    vcDrop.addEventListener("drop", (e) => {
+      e.preventDefault();
+      vcDrop.classList.remove("dragover");
+      if (e.dataTransfer.files.length) setVcFile(e.dataTransfer.files[0]);
+    });
+
+    const pitchRange = document.getElementById("pitchRange");
+    const pitchVal = document.getElementById("pitchVal");
+    function updatePitch(v) {
+      pitchRange.value = v;
+      pitchVal.textContent = v > 0 ? `+${v}` : String(v);
+    }
+    pitchRange.addEventListener("input", () => updatePitch(Number(pitchRange.value)));
+    document.querySelectorAll("[data-pitch]").forEach(b => b.addEventListener("click", () => updatePitch(Number(b.dataset.pitch))));
+
+    document.getElementById("vcStartBtn").addEventListener("click", async () => {
+      if (!vcSelectedFile) { vcInput.click(); return; }
+      const mode = document.querySelector('input[name="vc_mode"]:checked').value;
+      const vcEng = STATE.selected.vc_engine || "vc";
+      const form = new FormData();
+      form.append("audio", vcSelectedFile);
+      form.append("vc_engine", vcEng);
+      form.append("role", STATE.selected[vcEng] || "");
+      form.append("mode", mode);
+      form.append("pitch", pitchRange.value);
+      try {
+        const resp = await fetch("/api/vc", { method: "POST", body: form });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) throw new Error(data.error || "提交失败");
+        applyTaskSnapshot({ busy: true, stage: "正在上传并预处理音频…" });
+        startTaskPolling(true);
+      } catch (err) {
+        applyTaskSnapshot({ busy: false, ok: false, error: err.message });
+      }
+    });
+
+    // Actions: Live VC & Local Helpers
+    document.getElementById("launchLiveBtn").addEventListener("click", async () => {
+      const vcEng = STATE.selected.vc_engine || "vc";
+      try {
+        await apiPost("/api/live", { vc_engine: vcEng, role: STATE.selected[vcEng] || "" });
+        applyTaskSnapshot({ busy: true, stage: "本机实时变声面板已启动，关闭面板后自动恢复就绪…" });
+        startTaskPolling(false);
+      } catch (err) {
+        applyTaskSnapshot({ busy: false, ok: false, error: err.message });
+      }
+    });
+
+    document.getElementById("releaseVramBtn").addEventListener("click", async () => {
+      try {
+        const res = await apiPost("/api/vram/release");
+        STATE.resident = res.resident;
+        renderResidentStatus();
+        applyTaskSnapshot({ busy: false, ok: true, stage: "已释放常驻模型显存" });
+      } catch (err) { alert(err.message); }
+    });
+    document.getElementById("openOutputBtn").addEventListener("click", async () => {
+      try { await apiPost("/api/local/open-output"); } catch (err) { alert(err.message); }
+    });
+    document.getElementById("openLogBtn").addEventListener("click", async () => {
+      try { await apiPost("/api/local/open-log"); } catch (err) { alert(err.message); }
+    });
+    document.getElementById("refreshHistoryBtn").addEventListener("click", loadInitialState);
+
+    // Role Import Dialog Setup
+    const IMPORT_SCHEMAS = {
+      gsv5: {
+        title: "导入角色 · GPT-SoVITS v5",
+        hint: "请选择 v5 (v5dev / v5turbo) 的 .pth 权重与 3–10 秒干净 WAV 参考音；微调 GPT .ckpt 为可选项（留空默认复用 s1v3.ckpt）。",
+        files: [
+          { label: "SoVITS v5 权重 (.pth，必填)", accept: ".pth", required: true },
+          { label: "参考录音 (.wav，3–10 秒，必填)", accept: ".wav", required: true },
+          { label: "微调 GPT 权重 (.ckpt，可选 — 留空复用 s1v3.ckpt)", accept: ".ckpt", required: false }
+        ],
+        langs: ["中文", "日文", "英文"],
+        needsPrompt: true
+      },
+      bert: {
+        title: "导入角色 · BertVITS2pp v1.1",
+        hint: "可仅选 3–10 秒 WAV 使用内置零样本模型，也可上传 BertVITS2pp 专用 .pt 权重（无需填写参考台词）。",
+        files: [
+          { label: "参考录音 (.wav，可选)", accept: ".wav", required: false },
+          { label: "BertVITS2pp 专用权重 (.pt，可选)", accept: ".pt", required: false }
+        ],
+        langs: [],
+        needsPrompt: false
+      },
+      tts: {
+        title: "导入角色 · GPT-SoVITS v2",
+        hint: "请成套选择同一角色的 v2 .ckpt、.pth 与 3–10 秒干净 WAV 参考录音，台词须与录音完全一致。",
+        files: [
+          { label: "GPT v2 权重 (.ckpt，必填)", accept: ".ckpt", required: true },
+          { label: "SoVITS v2 权重 (.pth，必填)", accept: ".pth", required: true },
+          { label: "参考录音 (.wav，3–10 秒，必填)", accept: ".wav", required: true }
+        ],
+        langs: ["中文", "日文"],
+        needsPrompt: true
+      },
+      vc: {
+        title: "导入翻唱与变声角色 · DDSP 6.1",
+        hint: "请配对上传 DDSP 6.1 RectifiedFlow 的 .pt 权重与配套 config.yaml（44.1kHz · ContentVec 768 L12 · NSF-HiFiGAN）。",
+        files: [
+          { label: "DDSP 6.1 权重 (.pt，必填)", accept: ".pt", required: true },
+          { label: "模型配置文件 (config.yaml，必填)", accept: ".yaml", required: true }
+        ],
+        langs: [],
+        needsPrompt: false
+      },
+      vc63: {
+        title: "导入翻唱与变声角色 · DDSP 6.3",
+        hint: "请配对上传 DDSP 6.3 的 .pt 权重与配套 config.yaml（含 n_aux_layers / n_aux_chans · 44.1kHz · PC-NSF-HiFiGAN）。",
+        files: [
+          { label: "DDSP 6.3 权重 (.pt，必填)", accept: ".pt", required: true },
+          { label: "模型配置文件 (config.yaml，必填)", accept: ".yaml", required: true }
+        ],
+        langs: [],
+        needsPrompt: false
+      }
+    };
+
+    document.getElementById("openImportBtn").addEventListener("click", () => {
+      const fam = activeFamily();
+      const schema = IMPORT_SCHEMAS[fam];
+      document.getElementById("importDialogTitle").textContent = schema.title;
+      document.getElementById("importHintText").textContent = schema.hint;
+      document.getElementById("impName").value = "";
+      document.getElementById("impPrompt").value = "";
+      const errEl = document.getElementById("importErrorMsg");
+      errEl.hidden = true;
+
+      const host = document.getElementById("impFilesHost");
+      host.innerHTML = "";
+      schema.files.forEach((f, idx) => {
+        const row = document.createElement("div");
+        row.className = "form-row";
+        row.innerHTML = `<label>${f.label}</label><input type="file" id="impFile${idx}" accept="${f.accept}" ${f.required ? "required" : ""} />`;
+        const inp = row.querySelector("input");
+        if (f.accept === ".wav" && schema.needsPrompt) {
+          inp.addEventListener("change", () => {
+            const fn = inp.files[0] && inp.files[0].name;
+            if (fn && fn.includes("参考音频") && !document.getElementById("impPrompt").value) {
+              document.getElementById("impPrompt").value = fn.replace(/\.wav$/i, "").split("参考音频")[1].trim();
+            }
+          });
+        }
+        host.appendChild(row);
+      });
+
+      const promptBlock = document.getElementById("impPromptBlock");
+      promptBlock.hidden = !schema.needsPrompt;
+      const langSel = document.getElementById("impLang");
+      langSel.innerHTML = "";
+      schema.langs.forEach(l => {
+        const o = document.createElement("option");
+        o.value = l;
+        o.textContent = l;
+        langSel.appendChild(o);
+      });
+
+      importDialog.showModal();
+    });
+
+    document.getElementById("importForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fam = activeFamily();
+      const schema = IMPORT_SCHEMAS[fam];
+      const errEl = document.getElementById("importErrorMsg");
+      const btn = document.getElementById("submitImportBtn");
+      errEl.hidden = true;
+
+      const form = new FormData();
+      form.append("kind", fam);
+      form.append("name", document.getElementById("impName").value.trim());
+      if (schema.needsPrompt) {
+        form.append("language", document.getElementById("impLang").value);
+        form.append("prompt", document.getElementById("impPrompt").value.trim());
+      }
+      schema.files.forEach((_, idx) => {
+        const inp = document.getElementById(`impFile${idx}`);
+        if (inp && inp.files[0]) form.append(`file${idx}`, inp.files[0]);
+      });
+
+      btn.disabled = true;
+      btn.textContent = "正在校验并导入…";
+      try {
+        const resp = await fetch("/api/roles/import", { method: "POST", body: form });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) throw new Error(data.error || "导入失败");
+        importDialog.close();
+        await loadInitialState();
+        applyTaskSnapshot({ busy: false, ok: true, stage: `已导入并选中角色「${data.name}」` });
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.hidden = false;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "导入并选中";
+      }
+    });
+
+    async function loadInitialState() {
+      const resp = await fetch("/api/state");
+      const data = await resp.json();
+      STATE = data;
+      fillParamsToUI();
+      renderEngineControls();
+      renderHistory();
+      applyTaskSnapshot(data.task || { busy: false });
+      if (data.outputs && data.outputs.length && !currentTrackName) {
+        const first = data.outputs[0];
+        const khz = first.sample_rate ? `${(first.sample_rate / 1000).toFixed(1)} kHz` : "WAV";
+        const dur = first.duration ? `${first.duration.toFixed(1)}s` : "";
+        loadAudioTrack({
+          url: `/api/audio/output/${encodeURIComponent(first.name)}`,
+          title: first.name,
+          sub: `最近输出 · ${khz} · ${dur}`,
+          badge: khz,
+          outputName: first.name,
+          autoplay: false
+        });
+      }
+      if (data.task && data.task.busy) startTaskPolling(false);
+    }
+
+    loadInitialState();
+  </script>
+</body>
+</html>

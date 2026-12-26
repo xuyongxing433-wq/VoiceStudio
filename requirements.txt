@@ -1,0 +1,23 @@
+# Install PyTorch with CUDA first, e.g.:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124
+
+PySide6>=6.7.0
+numpy==1.26.4
+scipy==1.13.1
+sounddevice>=0.5.0
+soundfile>=0.12.1
+librosa==0.10.2.post1
+numba==0.60.0
+resampy>=0.4.3
+soxr>=0.3.7
+faiss-cpu>=1.8.0
+torchfcpe>=0.0.4
+transformers==4.44.2
+huggingface-hub>=0.26.0
+safetensors>=0.4.5
+einops>=0.8.0
+PyYAML>=6.0.1
+Pillow>=10.0.0
+psutil>=6.0.0
+tqdm>=4.66.0
+pytest>=8.0.0
